@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUIZ MOZ</title>
+<meta name="theme-color" content="#009639">
+<link rel="manifest" href="manifest.json">
+<style>
+body{font-family:Arial;text-align:center;background:#f4f4f4;padding:20px}
+h1{color:#009639}
+button{display:block;margin:12px auto;padding:16px;width:90%;max-width:350px;font-size:18px;border:0;border-radius:12px;background:#009639;color:white}
+#pergunta{font-size:22px;font-weight:bold;margin:25px 0}
+</style>
+</head>
+<body>
+<h1>🎮 QUIZ MOZ 🇲🇿</h1>
+<p><b>by AAA</b></p>
+<p id="pontos">Pontos: 0</p>
+<div id="pergunta"></div>
+<div id="respostas"></div>
+<p><b>Criado por: Atencio Amílcar Joaquim</b></p>
+<p><b>AAA</b> 🇲🇿</p>
+
+<script>
+const perguntas=[
+ {p:"Qual é a capital de Moçambique?",r:["Beira","Maputo","Nampula"],c:1},
+ {p:"Quanto é 7 x 8?",r:["54","56","64"],c:1},
+ {p:"Em que província fica Montepuez?",r:["Niassa","Cabo Delgado","Zambézia"],c:1},
+ {p:"Quanto é 15 + 27?",r:["32","42","52"],c:1},
+ {p:"Qual é a cor do meio da bandeira de Moçambique?",r:["Preto","Amarelo","Vermelho"],c:0}
+];
+let i=0,pontos=0;
+function mostrar(){
+ if(i>=perguntas.length){
+  document.getElementById('pergunta').innerHTML="🏆 Fim do jogo!<br>Fizeste "+pontos+" de "+perguntas.length+" pontos";
+  document.getElementById('respostas').innerHTML='<button onclick="location.reload()">Jogar outra vez</button>';
+  return;
+ }
+ document.getElementById('pontos').innerText="Pontos: "+pontos;
+ document.getElementById('pergunta').innerText=perguntas[i].p;
+ let html="";
+ perguntas[i].r.forEach((r,n)=>{
+  html+='<button onclick="responder('+n+')">'+r+'</button>';
+ });
+ document.getElementById('respostas').innerHTML=html;
+}
+function responder(n){
+ if(n===perguntas[i].c){pontos++;alert("✅ Certo!");}
+ else{alert("❌ Errado!");}
+ i++;mostrar();
+}
+mostrar();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script>
+</body>
+</html>
